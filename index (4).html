@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Literacy & IT Academy - Casharada Faahfaahsan</title>
+    <style>
+        :root {
+            --bg-color: #f8f9fa;
+            --text-color: #212529;
+            --header-bg: #111d4a;
+            --nav-bg: #ffffff;
+            --card-bg: #ffffff;
+            --primary-color: #00b4d8;
+            --accent-color: #f77f00;
+            --border-color: #dee2e6;
+            --example-bg: rgba(0, 180, 216, 0.04);
+            --example-border: #00b4d8;
+        }
+
+        .dark-mode {
+            --bg-color: #121212;
+            --text-color: #e0e0e0;
+            --header-bg: #1e1e1e;
+            --nav-bg: #2d2d2d;
+            --card-bg: #1e1e1e;
+            --primary-color: #48cae4;
+            --accent-color: #ffb703;
+            --border-color: #444444;
+            --example-bg: rgba(72, 202, 228, 0.05);
+            --example-border: #48cae4;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s ease, color 0.3s ease;
+            line-height: 1.8;
+        }
+        
+        header {
+            background-color: var(--header-bg);
+            color: white;
+            padding: 25px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin: 0;
+        }
+
+        .logo-subtitle {
+            font-size: 12px;
+            color: #adb5bd;
+            margin: 0;
+            letter-spacing: 1.5px;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .search-container input {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            color: white;
+            padding: 9px 18px;
+            outline: none;
+            width: 250px;
+        }
+
+        .theme-toggle {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 9px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        nav {
+            background-color: var(--nav-bg);
+            padding: 0 20px;
+            display: flex;
+            justify-content: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            overflow-x: auto;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 15px;
+        }
+
+        nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 15px 15px;
+            display: block;
+            border-bottom: 3px solid transparent;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+
+        .hero-banner {
+            background: linear-gradient(135deg, var(--header-bg), var(--primary-color));
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .main-section {
+            padding: 40px 20px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        /* Qaybta Masuulka Website-ka */
+        .admin-card {
+            background: var(--card-bg);
+            border: 2px solid var(--primary-color);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 40px;
+            text-align: center;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+        }
+
+        .admin-card h3 {
+            color: var(--primary-color);
+            margin-top: 0;
+            font-size: 22px;
+        }
+
+        .module-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+            padding: 40px;
+            margin-bottom: 40px;
+            border: 1px solid var(--border-color);
+            border-left: 6px solid var(--primary-color);
+        }
+
+        .module-card h2 {
+            color: var(--primary-color);
+            font-size: 28px;
+            margin-top: 0;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 15px;
+        }
+
+        .lesson-box {
+            margin-bottom: 40px;
+            background: rgba(0, 180, 216, 0.02);
+            padding: 30px;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent-color);
+            border: 1px solid var(--border-color);
+        }
+
+        .lesson-box h3 {
+            margin-top: 0;
+            color: var(--text-color);
+            font-size: 22px;
+            border-bottom: 1px dashed var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .lesson-box p {
+            font-size: 16px;
+            color: var(--text-color);
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        /* Tusaalooyinka Pratikada ah (Practical Examples) */
+        .example-box {
+            background-color: var(--example-bg);
+            border-left: 4px solid var(--example-border);
+            padding: 20px;
+            border-radius: 6px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        .example-box h4 {
+            color: var(--primary-color);
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 17px;
+        }
+
+        .example-box p, .example-box ul {
+            font-size: 15px;
+            margin: 0 0 10px 0;
+        }
+
+        .example-box ul {
+            padding-left: 20px;
+        }
+
+        /* Qaybta Lacag-samaynta (1-Click Monetization) */
+        .monetization-card {
+            background: linear-gradient(135deg, #111d4a, #1e1e1e);
+            color: white;
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            margin-top: 50px;
+            border: 2px solid var(--accent-color);
+        }
+
+        .monetization-card h3 {
+            color: var(--accent-color);
+            font-size: 24px;
+            margin-top: 0;
+        }
+
+        .monetization-btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+            margin-top: 20px;
+            transition: opacity 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .monetization-btn:hover {
+            opacity: 0.9;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background-color: var(--header-bg);
+            color: white;
+            margin-top: 50px;
+            font-size: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div>
+        <h1 class="logo-title">DIGITAL LITERACY & IT ACADEMY</h1>
+        <p class="logo-subtitle">MANHAJKA CASHARADA FAAHFAAHHSAN & TUSAALOOYINKA</p>
+    </div>
+    <div class="header-controls">
+        <div class="search-container">
+            <input type="search" id="searchInput" onkeyup="searchLessons()" placeholder="Raadi cashar ama tusaale...">
+        </div>
+        <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">🌙 Dark Mode</button>
+    </div>
+</header>
+
+<nav>
+    <ul>
+        <li><a href="#admin">Masuulka Bogga</a></li>
+        <li><a href="#ch1">Cutubka 1</a></li>
+        <li><a href="#ch2">Cutubka 2</a></li>
+        <li><a href="#ch3">Cutubka 3</a></li>
+        <li><a href="#ch4">Cutubka 4</a></li>
+        <li><a href="#ch5">Cutubka 5</a></li>
+        <li><a href="#monetization">Dakhliga (Monetization)</a></li>
+    </ul>
+</nav>
+
+<div class="hero-banner">
+    <h2>Madasha Barashada Tiknoolajiyadda & Amniga Internetka</h2>
+    <p>Casharro faahfaahsan, tusaalooyin dhab ah (Practical Examples), iyo dakhli-abuuris 1-Click ah.</p>
+</div>
+
+<div class="main-section" id="lessonContainer">
+
+    <!-- ================= MASUULKA WEBSITE-KA ================= -->
+    <div class="admin-card" id="admin">
+        <h3>👤 Aasaasaha & Maamulaha Guud</h3>
+        <p><strong>Magaca Masuulka:</strong> Maxamed Xasan Axmed</p>
+        <p><strong>Xilka & Doorka:</strong> Lead Instructor & Full-Stack Developer</p>
+        <p>Madashan waxaa loo aas-aasay in lagu faafiyo aqoonta casriga ah ee dijitaalka ah, amniga shabakadaha, iyo horumarinta xirfadaha tiknoolajiyadda ee bulshada dhexdeeda.</p>
+    </div>
+
+    <!-- ================= CUTUBKA 1 ================= -->
+    <div class="module-card" id="ch1">
+        <h2>Cutubka 1aad: Aasaaska Aqoonta Dijitaalka (Digital Literacy Basics)</h2>
+        
+        <div class="lesson-box">
+            <h3>Casharka 1: Falsafadda iyo Muhiimadda Tiknoolajiyadda Casriga ah</h3>
+            <p>Tiknoolajiyaddu ma aha oo kaliya qalab bir ah ama software la rakibo, ee waa qaab-dhismeed dhamaystiran oo beddelay habka ay bulshooyinku u wada xiriiraan, u shaqeeyaan, oo u xalliyaan dhibaatooyinka maalinlaha ah. Dunida maanta, fahamka aasaasiga ah ee nidaamyada elektaroonigga ah waa shardi koowaad oo looga baahan yahay qof kasta oo doonaya inuu guul ka gaaro suuqa shaqada ee caalamiga ah. Aqoonta dijitaalku waxay kobcisaa wax-soo-saarka waxayna fududaysaa helitaanka xog sugan oo waqti dhimis leh.</p>
+            
+            <div class="example-box">
+                <h4>Tusaalaha Nololeed (Practical Example):</h4>
+                <p>Ka soo qaad inaad tahay sarkaan shaqo ka raadinaya shirkad caalami ah. Halkii aad codsigaaga ku diri lahayd warqad gacanta lagu qoray oo maalmo qaadanaysa in la gaarsiiyo, isticmaalka aqoonta dijitaalka ah wuxuu kuu oggolaanayaa inaad diyaariso CV xirfadeed oo ku jira PDF, aad ka soo gudbiso LinkedIn ama Email, isla markaana aad wareysi toos ah uga qayb gashid adigoo jooga gurigaaga adoo adeegsanaya Google Meet ama Zoom. Tani waxay badbaadinaysaa wakhti iyo kharash aad u badan.</p>
+            </div>
+        </div>
+
+        <div class="lesson-box">
+            <h3>Casharka 2: Maamulka Xogta, Faylasha, iyo Badbaadada Kaydka</h3>
+            <p>Nidaaminta iyo habaynta faylasha kombiyuutarka dhexdiisa waa xirfad muhiim u ah qof kasta oo xog la shaqeeya. Adeegsiga qaab-dhismeedka galalka ah (Hierarchical folder structures) waxay ka hortagtaa lumitaanka dokumentiyada muhiimka ah waxayna dedejisaa raadinta xogta marka loo baahdo. Qaybtan waxaa kaloo muhiim ah in la fahmo muhiimada ay leedahay in la sameeyo kayd labaad (Backup) oo la dhigo nidaamyada daruuraha (Cloud Storage) si looga badbaado cilladaha lama-fikaanka ah ee qalabka taabashada ah.</p>
+            
+            <div class="example-box">
+                <h4>Tusaalaha Nidaaminta Xogta (File Organization Example):</h4>
+                <p>Haddii aad tahay arday ama ganacsade, halkii aad dhammaan faylashaada ku keydin lahayd desktop-ka oo ay isku dhex yaaceen, waxaad samaysaa gal weyn oo lagu magacaabo <strong>"Accordion_University"</strong>, dhexdiisana waxaad ku abuurtaa hoosaadyo (Subfolders):</p>
+                <ul>
+                    <li><code>/Year1_Sem1/Computer_Networking/</code></li>
+                    <li><code>/Year1_Sem1/Cybersecurity_Basics/</code></li>
+                    <li><code>/Personal_Docs/</code></li>
+                </ul>
+                <p>Habkani wuxuu kuu sahlayaa in fayl kasta aad ku hesho wax ka yar 3 ilbidhiqsi gudihiis.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= CUTUBKA 2 ================= -->
+    <div class="module-card" id="ch2">
+        <h2>Cutubka 2aad: Qaybaha Kombiyuutarka & Nidaamka (Hardware & Software)</h2>
+        
+        <div class="lesson-box">
+            <h3>Casharka 1: Iskuxirka Qaybaha Gudaha (CPU, RAM, iyo Storage)</h3>
+            <p>Kombiyuutarku wuxuu ka kooban yahay qaybo gudaha ah oo si aad ah isugu xiran si ay u fuliyaan amarrada isticmaalaha. Maskaxda kombiyuutarka oo ah CPU-ga (Central Processing Unit) waxay fulisaa xisaabaadka iyo amarrada macro-da ah, halka RAM-ku (Random Access Memory) uu kaydiyo xogta ku meel gaarka ah ee ay barnaamijyadu hadda isticmaalayaan. Xawaaraha guud ee qalabkuna wuxuu si weyn ugu xiran yahay nooca kaydinta ee la isticmaalo, iyadoo SSD-yada casriga ah ee NVMe ay aad uga dheereeyaan darawaladii hore ee HDD, taas oo yareynaysa wakhtiga uu nidaamku qaadanayo inuu kaco.</p>
+            
+            <div class="example-box">
+                <h4>Tusaalaha Shaqada CPU iyo RAM (Analogy Example):</h4>
+                <p>Ka fikir kombiyuutarka inuu yahay miis shaqo (Desk):</p>
+                <ul>
+                    <li><strong>CPU-ga</strong> waa ninkii ama naagtii shaqaynaysay ee xisaabinaysa faylasha.</li>
+                    <li><strong>RAM-ku</strong> waa cabbirka miiska (Desk Space); haddii miisku yar yahay (tusaale: 4GB RAM), waxaad dul saari kartaa kaliya laba buug oo keliya, kombiyuutarkaasina wuu ceejisanayaa markii barnaamijyo badan la furo. Haddii miisku weyn yahay (16GB RAM ama ka badan), waxaad hal mar dul saari kartaa buug badan adigoon dhib qabin.</li>
+                    <li><strong>Storage (SSD/HDD)</strong> waa khaanadaha ama armaajooyinka lagu kaydiyo buugta marka aan la isticmaalayn.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="lesson-box">
+            <h3>Casharka 2: Nidaamyada Howlgalka (Operating Systems)</h3>
+            <p>Nidaamka howlgalka (OS) waa barnaamijka ugu muhiimsan ee kombiyuutarka ka shaqeeya, kaas oo u adeega sidii dhex-dhexaadiye u dhexeeya qalabka birta ah (Hardware) iyo barnaamijyada codsiyada (Application software). Nidaamyada sida Windows, Linux, iyo macOS waxay adeegsadaan qaab-dhismeed kala duwan si ay u maamuraan kheyraadka qalabka. Linux, tusaale ahaan, waxaa si weyn loogu doortaa server-mada adduunka maxaa yeelay waa mid furan (Open-source) oo leh heerka amniga ugu sarreeya ee suurtogalka ah.</p>
+            
+            <div class="example-box">
+                <h4>Tusaalaha Doorka OS-ka:</h4>
+                <p>Markaad gujiso astaanta Muusigga ee ku taal shaashadda kombiyuutarkaaga, nidaamka howlgalka (Windows ama Linux) ayaa qaata amarkaas, wuxuuna u sheegaa processor-ka inuu soo kiciyo feylkii, wuxuuna u diraa codka kaararka maqalka (Audio driver) si uu ugu soo baxo af-hayeenka (Speaker-ka). Haddaad OS aysan jirin, qalabku wuxuu ahaan lahaa bir aan shaqaynayn.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= CUTUBKA 3 ================= -->
+    <div class="module-card" id="ch3">
+        <h2>Cutubka 3aad: Xafiisyada & Falanqeynta Xogta (Microsoft Office & Excel)</h2>
+        
+        <div class="lesson-box">
+            <h3>Casharka 1: Falanqeynta Xogta Tirooyinka iyadoo la adeegsanayo Excel</h3>
+            <p>Microsoft Excel waa qalabka ugu awoodda badan ee ay shirkadaha iyo khubarada xogtu u adeegsadaan falanqaynta tirakoobyada iyo xisaabaadka ganacsiga. Isticmaalka qaaciidooyinka aasaasiga ah sida SUM, AVERAGE, iyo COUNT waxay sahlayaan in xog ballaaran oo tirooyin ah laga soo saaro gabagabo iyo warbixinno la fahmi karo. Sidoo kale, adeegsiga shaxda miiska (Tables) iyo jaantusyada muuqaalka ah (Charts) waxay ka caawisaa hoggaamiyeyaasha inay si dhaqso leh u gaaraan go'aanno istiraatiiji ah oo ku saleysan xog dhab ah.</p>
+            
+            <div class="example-box">
+                <h4>Tusaalaha Xisaabinta Ganacsiga (Excel Formula Example):</h4>
+                <p>Haddii aad iibinayso alaabo kala duwan bil walba, oo aad rabto inaad xisaabiso wadarta guud iyo celceliska dakhliga:</p>
+                <ul>
+                    <li>Geli unugyada tirooyinka: <code>A1 = 200</code>, <code>A2 = 450</code>, <code>A3 = 300</code></li>
+                    <li>Si aad u hesho wadarta guud, qor caanaha: <code>=SUM(A1:A3)</code> (Waxay soo saari doontaa 950).</li>
+                    <li>Si aad u hesho celceliska bishii, qor caanaha: <code>=AVERAGE(A1:A3)</code> (Waxay soo saari doontaa 316.6).</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= CUTUBKA 4 ================= -->
+    <div class="module-card" id="ch4">
+        <h2>Cutubka 4aad: Cilmiga Shabakadaha & Falanqeynta (Networking & Wireshark)</h2>
+        
+        <div class="lesson-box">
+            <h3>Casharka 1: Borotokollada Isgaarsiinta Shabakadaha (TCP iyo UDP)</h3>
+            <p>Shabakadaha kombiyuutarradu waxay ku shaqeeyaan borotokolllo xukuma habka ay xogtu uga safarto hal qalab oo loo diro mid kale. Borotokollka TCP (Transmission Control Protocol) waa mid sugan oo xaqiijiya in baakadaha xogtu ay si sax ah oo qalad la'aan ah u gaaraan halkii loo socday, taas oo ku habboon dirista dokumentiyada iyo email-ada. Dhanka kale, UDP (User Datagram Protocol) wuxuu mudnaanta siiyaa xawaaraha, waxaana loo adeegsadaa baahinta tooska ah ee muuqaallada iyo codadka (Streaming), halkaas oo lumitaanka qayb yar oo xog ah aysan saamayn weyn ku lahayn tayada guud.</p>
+            
+            <div class="example-box">
+                <h4>Tusaalaha Farqiga u dhexeeya TCP iyo UDP:</h4>
+                <ul>
+                    <li><strong>TCP (Waa sida Boostada Rasmiga ah / Registered Mail):</strong> Markaad qof u dirto warqad muhiim ah, boostadu waxay ka qaadaysaa saxiix cad inuu qofkii helay. Haddii warqaddu lunto, dib ayaa loo soo dirayaa ilaa ay ka gaarto. Waa sababta loogu adeegsado Bankiyada iyo Email-ada halkaas oo hal xaraf oo khaldami uu dhibaato keenayo.</li>
+                    <li><strong>UDP (Waa sida Telefishanka Tooska ah / Live TV Broadcast):</strong> Haddii aad daawanayso ciyaar kubadda cagta ah oo internetka ka baxaysa, haddii hal ilbiriqsi uu cillad yaryahay oo sawirku gaabiyo, dib looma soo celiyo barnaamijka ee hore ayaa loo socdaa. Muhiimaddu waa in xawaaruhu uusan istaagin.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= CUTUBKA 5 ================= -->
+    <div class="module-card" id="ch5">
+        <h2>Cutubka 5aad: Amniga Shabakadaha & Difaaca (Cybersecurity & Defense)</h2>
+        
+        <div class="lesson-box">
+            <h3>Casharka 1: Ka Hortagga Hanjabaadaha iyo Adkeysiga Dijitaalka ah</h3>
+            <p>Amniga internetku waa halbowlaha ilaalinaya hantida dijitaalka ah ee shirkadaha iyo shaqsiyaadka. Hanjabaadaha casriga ah sida Ransomware iyo Phishing waxay khatar weyn ku yihiin sirta iyo helitaanka xogta. Si loo dhiso adkeysi dhab ah (Digital Resiliency), waxaa lagama maarmaan ah in la hirgeliyo xeelado ay ka mid yihiin go'doominta shabakada (Network Isolation), isticmaalka nidaamyada ogaanshaha duullaanka ee Suricata IDS, iyo samaynta kayd xogeed oo go'doonsan (Isolated Backups) si looga hortago in weerarradu ay curyaamiyaan hawlaha shirkadda.</p>
+            
+            <div class="example-box">
+                <h4>Tusaalaha Weerarka Ransomware iyo Xalka:</h4>
+                <p>Ka soo qaad in xafiis uu weerar kaga yimid hacker xaday nidaamka oo qufulay dhammaan xogta xisaabaadka shirkadda (Ransomware), iyagoo dalbanaya lacag madaxfurasho ah si ay fure u siiyaan. Haddii shirkaddu ay lahayd <strong>Kayd Go'doonsan (Isolated Backup)</strong> oo aan ku xirnayn shabakada guud, waxay si fudud u tirtiraysaa kombiyuutarka cilladaysan waxayna xogtiisa ka soo celinaysaa kaydkaas nadiifka ah iyadoon hal senti bixin.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= QAYBTA LACAG-SAMAYNTA (1-CLICK MONETIZATION) ================= -->
+    <div class="monetization-card" id="monetization">
+        <h3>Dakhli-Abuurista Website-kan (1-Click Monetization)</h3>
+        <p>Waxaad ka dhex abuuri kartaa dakhli maaliyadeed boggan adigoo ku xiraya nidaamyada <strong>Direct Link / 1-Click Advertising Networks</strong> (sida shirkadaha xayeysiinta ee bixiya adeega Direct Link). Marka booqbaduhu uu gujiyo badhanka hoose, waxaa loo gudbiyaa bog xayeysiis ah, adigana akoonkaaga waxaa kuu soo dhacaya lacag halkii gujin (Per Click Revenue).</p>
+        
+        <!-- Direct Link / 1-Click Button -->
+        <a href="https://www.example.com" target="_blank" class="monetization-btn">Guji oo Hel Xayeysiiska (1-Click Link Test)</a>
+    </div>
+
+</div>
+
+<footer>
+    <p>&copy; 2026 Digital Literacy & IT Academy. Waxaa aas-aasay Maxamed Xasan Axmed. All rights reserved.</p>
+</footer>
+
+<script>
+    function toggleTheme() {
+        const body = document.body;
+        const themeBtn = document.getElementById('themeBtn');
+        body.classList.toggle('dark-mode');
+        if (body.classList.contains('dark-mode')) {
+            themeBtn.innerHTML = '☀️ Light Mode';
+        } else {
+            themeBtn.innerHTML = '🌙 Dark Mode';
+        }
+    }
+
+    function searchLessons() {
+        let input = document.getElementById('searchInput').value.toLowerCase();
+        let cards = document.getElementsByClassName('module-card');
+
+        for (let i = 0; i < cards.length; i++) {
+            let text = cards[i].innerText.toLowerCase();
+            if (text.includes(input)) {
+                cards[i].style.display = "";
+            } else {
+                cards[i].style.display = "none";
+            }
+        }
+    }
+</script>
+</body>
+</html>
